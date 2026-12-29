@@ -1,97 +1,101 @@
-import FiniteRows
+import Finite5To5
 
 namespace TwoColorWindow
 namespace Finite6To20
 
 open PowerSeries
 
-private def data0 : Array (Array ℤ) := (List.toArray [
-  (List.toArray [1, 2, 2, 4, 4, 4, 7, 6, 7, 8, 9, 10, 10, 12, 10, 14]),
-  (List.toArray [14, 14, 16, 14, 17, 18, 19, 18, 21, 20, 21, 22, 23, 24, 24, 28]),
-  (List.toArray [24, 28, 26, 28, 30, 30, 32, 32, 32, 32, 35, 34, 35, 36, 39, 36]),
-  (List.toArray [41, 38, 41, 42, 41, 42, 41, 46, 44, 48, 46, 48, 48, 50, 48, 50]),
-  (List.toArray [50, 52, 54, 54, 54, 56, 56, 56, 59, 58, 59, 58, 63, 58, 65, 60]),
-  (List.toArray [65, 66, 65, 68, 67, 68, 67, 70, 69, 70, 70, 74, 72, 76, 76, 76]),
-  (List.toArray [76, 78, 76, 80, 78, 82, 80, 82, 80, 84, 86, 84, 88, 84, 89, 88]),
-  (List.toArray [91, 88, 93, 90, 93, 90, 93, 92, 97, 96, 97, 100, 97, 100, 101, 102]),
-  (List.toArray [101, 102, 103, 102, 104, 106, 104, 108, 108, 110, 108, 112, 108, 116, 110, 116]),
-  (List.toArray [112, 116, 116, 116, 118, 116, 120, 118, 120, 120, 122, 120, 127, 124, 127, 126]),
-  (List.toArray [129, 126, 129, 128, 131, 130, 131, 130, 133, 132, 133, 136, 137, 136, 141, 138]),
-  (List.toArray [141, 140, 141, 140, 141, 146, 142, 148, 142, 148, 146, 148, 146, 150, 148, 154]),
-  (List.toArray [150, 156, 150, 156]),
+private def data0 : Array ((ℕ × ℕ)) := (List.toArray [
+  (5, 0xe5314a4a0e6390841082),
+  (6, 0xe30c2eb2aa2a92692272071c),
+  (7, 0x913a446891a0408101e3c70d1c30),
+  (7, 0xc983260c173058b94aa52a94a652),
+  (8, 0x7882747e747674767070706c6c6c6864),
+  (8, 0x98989890948c8c8a8c86888688828482),
+  (8, 0xb0b2a8b0a8aca8a0a4a0a49ca0989c98),
+  (8, 0xcccac8c2c8c2c0c2b8bab4bab4bab0b6),
+  (8, 0xe8dce8d8e0d8dcd8d8d0d4d0ccceccca),
+  (8, 0xfcfef8fef0f4f0f0ecf0e8ece8e8e8e0),
+  (9, 0x8a46a21128842a110a8241a090680409f902),
+  (9, 0x9a4a2592494492511c94472491a8c46a311a),
+  (9, 0x9c4b2712c),
 ])
 
-private def data1 : Array (Array ℤ) := (List.toArray [
-  (List.toArray [1, 0, 0, 2, -1, 2, 1, 0, 2, 0, 4, -2, 4, 0, 2, 4]),
-  (List.toArray [-2, 6, -2, 6, -1, 6, -1, 4, 4, 0, 6, -2, 11, -6, 12, -4]),
-  (List.toArray [9, 0, 4, 6, 1, 8, -2, 12, -5, 14, -5, 14, -6, 16, -4, 10]),
-  (List.toArray [3, 4, 11, -4, 16, -8, 22, -10, 20, -8, 20, -6, 16, -2, 12, 4]),
-  (List.toArray [6, 10, 2, 14, -4, 22, -10, 26, -13, 30, -17, 32, -14, 26, -6, 16]),
-  (List.toArray [7, 6, 13, 0, 22, -8, 26, -10, 31, -16, 34, -14, 33, -14, 32, -12]),
-  (List.toArray [31, -10, 26, -2, 19, 6, 8, 18, -3, 32, -16, 40, -21, 46, -25, 48]),
-  (List.toArray [-26, 48, -22, 42, -17, 36, -7, 26, 4, 14, 16, 6, 21, 0, 31, -8]),
-  (List.toArray [34, -12, 44, -22, 50, -26, 56, -30, 58, -32, 60, -30, 54, -20, 42, -6]),
-  (List.toArray [26, 12, 10, 26, -4, 40, -14, 48, -24, 60, -32, 64]),
+private def data1 : Array ((ℕ × ℕ)) := (List.toArray [
+  (4, 0x8408380402414002),
+  (5, 0x3e1761b0084058160d83),
+  (6, 0x50780b709709603402308012),
+  (6, 0x2180e02e83e84ec3e01d6206),
+  (7, 0x402da1b8085e19684d6073810a0c),
+  (7, 0x2f00dc23710fbe26d07ac006860e),
+  (7, 0xc0c6e29a07e005484062606d09be),
+  (7, 0x1ef802a1880e086836421a8af033),
+  (7, 0x17513ec77e1ff477c19e45760bc4),
+  (8, 0x803f782f601b500734141834),
 ])
 
-private def data2 : Array (Array ℤ) := (List.toArray [
-  (List.toArray [1, 0, 0, 0, 0, 2, -1, 2, -2, 2, 1, 0, 2, -4, 7, -4]),
-  (List.toArray [6, -6, 5, 0, 1, 4, -6, 10, -11, 16, -14, 16, -12, 12, -6, 2]),
-  (List.toArray [7, -8, 16, -20, 28, -26, 30, -30, 33, -24, 23, -16, 11, 4, -9, 22]),
-  (List.toArray [-30, 44, -46, 56, -58, 62, -54, 58, -48, 40, -26, 22, -2, -10, 28, -36]),
-  (List.toArray [56, -66, 84, -86, 98, -102, 110, -98, 99, -88, 79, -54, 41, -14, -3, 34]),
-  (List.toArray [-52, 80, -94, 120, -130, 150, -154, 166, -161, 168, -156, 152, -130, 122, -96, 76]),
-  (List.toArray [-39, 20, 18, -48, 92, -114, 152, -180, 217, -224, 250, -262, 274, -260, 267, -250]),
-  (List.toArray [238, -204, 185, -146]),
+private def data2 : Array ((ℕ × ℕ)) := (List.toArray [
+  (4, 0x7e74024341400002),
+  (6, 0x10b61781b81550b20200a2cc),
+  (7, 0x58444163eb97c276f19b84e8078e),
+  (7, 0x8ee098358ce85fe9afe73e16ec3b),
+  (8, 0x44051b526b9eafc6c3dccbc4aba88370),
+  (9, 0x4c2fde903984dea141a64ce5903782ed4067),
+  (10, 0x7ce1681e2482df46fdb259d3038cb817c240a04d),
+  (9, 0x91dcb2fdc),
 ])
 
-private def data3 : Array (Array ℤ) := (List.toArray [
-  (List.toArray [1, 0, 0, 0, 0, 0, 0, 2, -1, 2, -2, 2, -2, 2, 1, 0]),
-  (List.toArray [2, -4, 7, -8, 9, -8, 12, -10, 7, -4, 2, 4, -7, 16, -20, 24]),
-  (List.toArray [-29, 34, -33, 36, -29, 26, -22, 12, 3, -12, 27, -38, 56, -68, 77, -84]),
-  (List.toArray [95, -94, 91, -82, 76, -58, 38, -12, -10, 40, -69, 102, -127, 156, -177, 200]),
-  (List.toArray [-212, 220, -216, 214, -198, 176, -139, 104, -60, 12, 52, -106, 161, -218, 284, -330]),
+private def data3 : Array ((ℕ × ℕ)) := (List.toArray [
+  (3, 0xa38e1800002),
+  (6, 0xc2780d2041ce4d83d23ce1c4),
+  (8, 0xa79a87704b361706182b343948414439),
+  (9, 0xc858670fd66224a0130b930e69851ad976be),
+  (10, 0xa4e386cd4234c6806077341155818b6b1af6e1a7),
 ])
 
-private def data4 : Array (Array ℤ) := (List.toArray [
-  (List.toArray [1, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 2, -2, 2, -2, 2]),
-  (List.toArray [-2, 2, 1, 0, 2, -4, 7, -8, 9, -12, 15, -12, 14, -14, 13, -8]),
-  (List.toArray [4, 0, -6, 16, -21, 30, -38, 48, -53, 58, -63, 64, -58, 58, -49, 36]),
-  (List.toArray [-18, 2, 18, -46, 75, -94, 123, -150, 176, -190, 204, -220, 222, -208, 198, -176]),
-  (List.toArray [147, -100, 54, -2]),
+private def data4 : Array ((ℕ × ℕ)) := (List.toArray [
+  (3, 0x8e3860000002),
+  (5, 0x7eb7cbfaf27b8e400883),
+  (8, 0x48617473807d7469604b3c29200b0008),
+  (9, 0xafe333fbcdbe62f76095bd976962d8900823),
+  (9, 0x19b18f26),
 ])
 
-private def data5 : Array (Array ℤ) := (List.toArray [
-  (List.toArray [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 2, -2, 2]),
-  (List.toArray [-2, 2, -2, 2, -2, 2, 1, 0, 2, -4, 7, -8, 9, -12, 15, -16]),
-  (List.toArray [17, -16, 20, -18, 15, -12, 10, -4, -4, 12, -20, 30, -39, 54, -62, 72]),
-  (List.toArray [-83, 92, -97, 100, -98, 96, -90, 78]),
+private def data5 : Array ((ℕ × ℕ)) := (List.toArray [
+  (3, 0x8e1800000002),
+  (5, 0xffaf27b8e40088320c83),
+  (8, 0x907b6c4d3c2718070714171e23281f22),
+  (8, 0x9cb3c0c3c8c1b8a5),
 ])
 
-private def data6 : Array (Array ℤ) := (List.toArray [
-  (List.toArray [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 2]),
-  (List.toArray [-2, 2, -2, 2, -2, 2, -2, 2, -2, 2, 1, 0, 2, -4, 7, -8]),
-  (List.toArray [9, -12, 15, -16, 17, -20, 23, -20, 22, -22, 21, -16]),
+private def data6 : Array ((ℕ × ℕ)) := (List.toArray [
+  (3, 0x860000000002),
+  (4, 0xfe74024343434343),
+  (6, 0x7eaaec9ee9e27de5d2),
 ])
 
-private def data7 : Array (Array ℤ) := (List.toArray [
-  (List.toArray [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]),
-  (List.toArray [-1, 2, -2, 2, -2, 2, -2, 2, -2, 2, -2, 2, -2, 2, 1, 0]),
+private def data7 : Array ((ℕ × ℕ)) := (List.toArray [
+  (3, 0x800000000002),
+  (3, 0xa38e38e38e1),
 ])
 
-private def data8 : Array (Array ℤ) := (List.toArray [
-  (List.toArray [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
-  (List.toArray [0, 2, -1, 2]),
+private def data8 : Array ((ℕ × ℕ)) := (List.toArray [
+  (2, 0x2),
+  (3, 0x860),
 ])
 
-private def data9 : Array (Array ℤ) := (List.toArray [
-  (List.toArray [1, 0, 0, 0, 0, 0, 0, 0]),
+private def data9 : Array ((ℕ × ℕ)) := (List.toArray [
+  (2, 0x2),
 ])
+
+private def coefficient (block : ℕ × ℕ) (offset : ℕ) : ℤ :=
+  let value := (block.2 >>> (block.1 * offset)) % (1 <<< block.1)
+  if value % 2 = 0 then Int.ofNat (value / 2) else -(Int.ofNat ((value + 1) / 2))
 
 private def rows (j n : ℕ) : ℤ :=
   let groups := (List.toArray [(List.toArray [data0, data1, data2, data3, data4, data5, data6, data7, data8, data9])])
   let values := (groups.getD (j/16) (List.toArray [])).getD (j%16) (List.toArray [])
-  (values.getD (n/16) (List.toArray [])).getD (n%16) 0
+  coefficient (values.getD (n/16) (0, 0)) (n%16)
 
 private def caps (j : ℕ) : ℕ := ((List.toArray [195, 155, 115, 79, 67, 55, 43, 31, 19, 7])).getD j 0
 
@@ -456,6 +460,12 @@ theorem negative (m : ℕ) (hl : 6 ≤ m) (hu : m ≤ 20) : ∃ n : ℕ, actual 
   · intro j hj
     exact rows_eq j (hc ⟨j,hj⟩).1 _ (hc ⟨j,hj⟩).2
 
+
+
+theorem through (m : ℕ) (hl : 5 ≤ m) (hu : m ≤ 20) : ∃ n : ℕ, actual m n < 0 := by
+  by_cases h : m ≤ 5
+  · exact Finite5To5.negative m hl h
+  · exact negative m (by omega) hu
 
 end Finite6To20
 end TwoColorWindow

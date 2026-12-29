@@ -1,10 +1,6 @@
 -- trureturing-ref: 55d36ff2296d60ddbc0f469e4987920015f5d1a3
 import Target
 import ResonantPhase
-import Finite5To5
-import Finite6To20
-import Finite21To200
-import Finite201To500
 import Finite501To1000
 import FiniteDenseCertificate
 import FiniteUniformWindows
@@ -27,14 +23,6 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
         m hmCompact (by omega)
     by_cases hmFixed : 1001 ≤ m
     · exact denseIntervalNegative m hmFixed (by omega) packedValue1995
-    by_cases hm500 : 501 ≤ m
-    · exact Finite501To1000.negative m hm500 (by omega)
-    by_cases hm200 : 201 ≤ m
-    · exact Finite201To500.negative m hm200 (by omega)
-    by_cases hm20 : 21 ≤ m
-    · exact Finite21To200.negative m hm20 (by omega)
-    by_cases hm5 : 6 ≤ m
-    · exact Finite6To20.negative m hm5 (by omega)
-    · exact Finite5To5.negative m (by omega) (by omega)
+    · exact Finite501To1000.through m (by omega) (by omega)
   obtain ⟨n,hn⟩ := hw
   exact (not_lt_of_ge (h n)) hn
