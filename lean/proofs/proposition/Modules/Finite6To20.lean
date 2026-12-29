@@ -5,7 +5,7 @@ namespace Finite6To20
 
 open PowerSeries
 
-private def data0 : Array ((ℕ × ℕ)) := (List.toArray [
+private noncomputable def data0 : Array ((ℕ × ℕ)) := (List.toArray [
   (5, 0xe5314a4a0e6390841082),
   (6, 0xe30c2eb2aa2a92692272071c),
   (7, 0x913a446891a0408101e3c70d1c30),
@@ -21,7 +21,7 @@ private def data0 : Array ((ℕ × ℕ)) := (List.toArray [
   (9, 0x9c4b2712c),
 ])
 
-private def data1 : Array ((ℕ × ℕ)) := (List.toArray [
+private noncomputable def data1 : Array ((ℕ × ℕ)) := (List.toArray [
   (4, 0x8408380402414002),
   (5, 0x3e1761b0084058160d83),
   (6, 0x50780b709709603402308012),
@@ -34,7 +34,7 @@ private def data1 : Array ((ℕ × ℕ)) := (List.toArray [
   (8, 0x803f782f601b500734141834),
 ])
 
-private def data2 : Array ((ℕ × ℕ)) := (List.toArray [
+private noncomputable def data2 : Array ((ℕ × ℕ)) := (List.toArray [
   (4, 0x7e74024341400002),
   (6, 0x10b61781b81550b20200a2cc),
   (7, 0x58444163eb97c276f19b84e8078e),
@@ -45,7 +45,7 @@ private def data2 : Array ((ℕ × ℕ)) := (List.toArray [
   (9, 0x91dcb2fdc),
 ])
 
-private def data3 : Array ((ℕ × ℕ)) := (List.toArray [
+private noncomputable def data3 : Array ((ℕ × ℕ)) := (List.toArray [
   (3, 0xa38e1800002),
   (6, 0xc2780d2041ce4d83d23ce1c4),
   (8, 0xa79a87704b361706182b343948414439),
@@ -53,7 +53,7 @@ private def data3 : Array ((ℕ × ℕ)) := (List.toArray [
   (10, 0xa4e386cd4234c6806077341155818b6b1af6e1a7),
 ])
 
-private def data4 : Array ((ℕ × ℕ)) := (List.toArray [
+private noncomputable def data4 : Array ((ℕ × ℕ)) := (List.toArray [
   (3, 0x8e3860000002),
   (5, 0x7eb7cbfaf27b8e400883),
   (8, 0x48617473807d7469604b3c29200b0008),
@@ -61,46 +61,46 @@ private def data4 : Array ((ℕ × ℕ)) := (List.toArray [
   (9, 0x19b18f26),
 ])
 
-private def data5 : Array ((ℕ × ℕ)) := (List.toArray [
+private noncomputable def data5 : Array ((ℕ × ℕ)) := (List.toArray [
   (3, 0x8e1800000002),
   (5, 0xffaf27b8e40088320c83),
   (8, 0x907b6c4d3c2718070714171e23281f22),
   (8, 0x9cb3c0c3c8c1b8a5),
 ])
 
-private def data6 : Array ((ℕ × ℕ)) := (List.toArray [
+private noncomputable def data6 : Array ((ℕ × ℕ)) := (List.toArray [
   (3, 0x860000000002),
   (4, 0xfe74024343434343),
   (6, 0x7eaaec9ee9e27de5d2),
 ])
 
-private def data7 : Array ((ℕ × ℕ)) := (List.toArray [
+private noncomputable def data7 : Array ((ℕ × ℕ)) := (List.toArray [
   (3, 0x800000000002),
   (3, 0xa38e38e38e1),
 ])
 
-private def data8 : Array ((ℕ × ℕ)) := (List.toArray [
+private noncomputable def data8 : Array ((ℕ × ℕ)) := (List.toArray [
   (2, 0x2),
   (3, 0x860),
 ])
 
-private def data9 : Array ((ℕ × ℕ)) := (List.toArray [
+private noncomputable def data9 : Array ((ℕ × ℕ)) := (List.toArray [
   (2, 0x2),
 ])
 
-private def coefficient (block : ℕ × ℕ) (offset : ℕ) : ℤ :=
+private noncomputable def coefficient (block : ℕ × ℕ) (offset : ℕ) : ℤ :=
   let value := (block.2 >>> (block.1 * offset)) % (1 <<< block.1)
   if value % 2 = 0 then Int.ofNat (value / 2) else -(Int.ofNat ((value + 1) / 2))
 
-private def rows (j n : ℕ) : ℤ :=
+private noncomputable def rows (j n : ℕ) : ℤ :=
   let groups := (List.toArray [(List.toArray [data0, data1, data2, data3, data4, data5, data6, data7, data8, data9])])
   let values := (groups.getD (j/16) (List.toArray [])).getD (j%16) (List.toArray [])
   coefficient (values.getD (n/16) (0, 0)) (n%16)
 
-private def caps (j : ℕ) : ℕ := ((List.toArray [195, 155, 115, 79, 67, 55, 43, 31, 19, 7])).getD j 0
+private noncomputable def caps (j : ℕ) : ℕ := ((List.toArray [195, 155, 115, 79, 67, 55, 43, 31, 19, 7])).getD j 0
 
-private def baseCheck (n : ℕ) : Bool := decide (rows 0 n = binaryBase n)
-private def stepCheck (j n : ℕ) : Bool := decide (rows (j+1) n = rowTransition rows j n)
+private noncomputable def baseCheck (n : ℕ) : Bool := decide (rows 0 n = binaryBase n)
+private noncomputable def stepCheck (j n : ℕ) : Bool := decide (rows (j+1) n = rowTransition rows j n)
 
 private theorem verifiedBase_0 : rangeCheck (baseCheck) 0 16 = true := by decide +kernel
 private theorem verifiedBase_16 : rangeCheck (baseCheck) 16 16 = true := by decide +kernel
@@ -377,7 +377,7 @@ private theorem verifiedStep8 (n : ℕ) (_hl : 0 ≤ n) (_hr : n < 8) :
     (stepCheck 8) n = true := by
   exact rangeCheck_at verifiedStep8_0 (by omega) (by omega)
 
-private def capCheck (j : ℕ) : Bool := decide (caps (j+1) ≤ caps j)
+private noncomputable def capCheck (j : ℕ) : Bool := decide (caps (j+1) ≤ caps j)
 
 private theorem verifiedCaps_0 : rangeCheck (capCheck) 0 9 = true := by decide +kernel
 
@@ -430,11 +430,11 @@ private theorem rows_eq (j : ℕ) (hj : j ≤ 9) (n : ℕ) (hn : n ≤ caps j) :
     (fun n hn => of_decide_eq_true (verifiedBase n (Nat.zero_le _) (by change n ≤ 195 at hn; omega)))
     caps_mono (fun j hj n hn => of_decide_eq_true (verifiedSteps j hj n hn)) j hj n hn
 
-private def degree (m : ℕ) : ℕ :=
+private noncomputable def degree (m : ℕ) : ℕ :=
   let index := m-6
   ((List.toArray [(List.toArray [121, 87, 90, 95, 100, 107, 112, 132, 139, 161, 168, 175, 197, 206, 215])]).getD (index/16) (List.toArray [])).getD (index%16) 0
 
-private def checkWitness (m : ℕ) : Bool :=
+private noncomputable def checkWitness (m : ℕ) : Bool :=
   let n := degree m
   decide (∀ j : Fin (activeRows m n), (j:ℕ) ≤ 9 ∧ n-m*(2*(j:ℕ)+1) ≤ caps j) &&
     decide (checkedCoefficient rows m n < 0)

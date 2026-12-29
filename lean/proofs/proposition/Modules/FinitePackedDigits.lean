@@ -1,4 +1,5 @@
 import FinitePackedPolynomial
+import Mathlib.Algebra.Ring.GeomSum
 
 namespace TwoColorWindow
 

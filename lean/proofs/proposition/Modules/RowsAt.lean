@@ -1,4 +1,5 @@
 import SeriesAt
+import Mathlib.Analysis.Complex.Exponential
 
 namespace TwoColorWindow
 

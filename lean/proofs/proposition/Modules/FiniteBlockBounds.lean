@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.Order.Ring.Int
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 namespace TwoColorWindow
 

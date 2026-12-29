@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.Polynomial.Inductions
+import Mathlib.Algebra.Polynomial.Eval.Degree
+import Mathlib.Data.Nat.ModEq
 
 namespace TwoColorWindow
 

@@ -1,4 +1,7 @@
 import CoefficientRows
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Normed.Ring.InfiniteSum
+import Mathlib.Analysis.SpecificLimits.Basic
 
 namespace TwoColorWindow
 

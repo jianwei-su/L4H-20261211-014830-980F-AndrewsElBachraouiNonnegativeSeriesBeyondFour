@@ -1,4 +1,3 @@
-import Target
 import Mathlib.RingTheory.PowerSeries.Trunc
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 
@@ -136,3 +135,4 @@ theorem computed_eq_actual (m n : ℕ) : computed m n = actual m n := by
   next h => rfl
 
 end TwoColorWindow
+

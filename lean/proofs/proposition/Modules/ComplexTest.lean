@@ -1,4 +1,6 @@
 import Window
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Normed.Group.InfiniteSum
 
 namespace TwoColorWindow
 
