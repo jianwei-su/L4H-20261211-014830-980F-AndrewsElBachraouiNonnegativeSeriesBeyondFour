@@ -3,464 +3,101 @@ import Finite5To5
 namespace TwoColorWindow
 namespace Finite6To20
 
-open PowerSeries
+open PowerSeries CompactFiniteRows
 
-private noncomputable def data0 : Array ((ℕ × ℕ)) := (List.toArray [
-  (5, 0xe5314a4a0e6390841082),
-  (6, 0xe30c2eb2aa2a92692272071c),
-  (7, 0x913a446891a0408101e3c70d1c30),
-  (7, 0xc983260c173058b94aa52a94a652),
-  (8, 0x7882747e747674767070706c6c6c6864),
-  (8, 0x98989890948c8c8a8c86888688828482),
-  (8, 0xb0b2a8b0a8aca8a0a4a0a49ca0989c98),
-  (8, 0xcccac8c2c8c2c0c2b8bab4bab4bab0b6),
-  (8, 0xe8dce8d8e0d8dcd8d8d0d4d0ccceccca),
-  (8, 0xfcfef8fef0f4f0f0ecf0e8ece8e8e8e0),
-  (9, 0x8a46a21128842a110a8241a090680409f902),
-  (9, 0x9a4a2592494492511c94472491a8c46a311a),
-  (9, 0x9c4b2712c),
-])
+private def packed0 : ℕ :=
+    0x00000004000000660000000400000065000000040000006400000004000000610000000400000064000000040000006100000004000000600000000400000061000000040000005c000000040000005d000000040000005a000000040000005d000000040000005a000000040000005d0000000400000058000000040000005b00000004000000580000000400000059000000040000005400000004000000580000000400000054000000040000005600000004000000540000000400000050000000040000005200000004000000500000000400000052000000040000004e0000000400000050000000040000004c000000040000004e000000040000004c000000040000004c000000040000004c000000040000004c0000000400000048000000040000004a00000004000000460000000400000046000000040000004500000004000000460000000400000043000000040000004400000004000000430000000400000044000000040000004100000004000000420000000400000041000000040000003c0000000400000041000000040000003a000000040000003f000000040000003a000000040000003b000000040000003a000000040000003b0000000400000038000000040000003800000004000000380000000400000036000000040000003600000004000000360000000400000034000000040000003200000004000000320000000400000030000000040000003200000004000000300000000400000030000000040000002e0000000400000030000000040000002c000000040000002e0000000400000029000000040000002a0000000400000029000000040000002a0000000400000029000000040000002600000004000000290000000400000024000000040000002700000004000000240000000400000023000000040000002200000004000000230000000400000020000000040000002000000004000000200000000400000020000000040000001e000000040000001e000000040000001c000000040000001a000000040000001c0000000400000018000000040000001c00000004000000180000000400000018000000040000001700000004000000160000000400000015000000040000001400000004000000150000000400000012000000040000001300000004000000120000000400000011000000040000000e0000000400000010000000040000000e000000040000000e000000040000000e000000040000000a000000040000000c000000040000000a000000040000000a00000004000000090000000400000008000000040000000700000004000000060000000400000007000000040000000400000004000000040000000400000004000000040000000200000004000000020000000400000001 +
+    (0x40000009c0000000400000096000000040000009c0000000400000096000000040000009a000000040000009400000004000000960000000400000092000000040000009400000004000000920000000400000094000000040000008e0000000400000094000000040000008e0000000400000092000000040000008d000000040000008c000000040000008d000000040000008c000000040000008d000000040000008a000000040000008d000000040000008800000004000000890000000400000088000000040000008500000004000000840000000400000085000000040000008200000004000000830000000400000082000000040000008300000004000000800000000400000081000000040000007e0000000400000081000000040000007e000000040000007f000000040000007c000000040000007f0000000400000078000000040000007a00000004000000780000000400000078000000040000007600000004000000780000000400000074000000040000007600000004000000740000000400000074000000040000007400000004000000700000000400000074000000040000006e0000000400000074000000040000006c0000000400000070000000040000006c000000040000006e000000040000006c000000040000006c0000000400000068000000040000006a00000004000000680000000400000066000000040000006700000004000000660000000400000065 <<< 8192)
 
-private noncomputable def data1 : Array ((ℕ × ℕ)) := (List.toArray [
-  (4, 0x8408380402414002),
-  (5, 0x3e1761b0084058160d83),
-  (6, 0x50780b709709603402308012),
-  (6, 0x2180e02e83e84ec3e01d6206),
-  (7, 0x402da1b8085e19684d6073810a0c),
-  (7, 0x2f00dc23710fbe26d07ac006860e),
-  (7, 0xc0c6e29a07e005484062606d09be),
-  (7, 0x1ef802a1880e086836421a8af033),
-  (7, 0x17513ec77e1ff477c19e45760bc4),
-  (8, 0x803f782f601b500734141834),
-])
+private def packed1 : ℕ :=
+    0x00000003fffffff8000000040000001f0000000400000000000000040000001500000004000000060000000400000010000000040000000e0000000400000004000000040000001a00000003fffffff9000000040000002400000003ffffffef000000040000002a00000003ffffffea000000040000003000000003ffffffe6000000040000003000000003ffffffe7000000040000002e00000003ffffffeb000000040000002800000003fffffff0000000040000002000000003fffffffd000000040000001200000004000000080000000400000006000000040000001300000003fffffffe000000040000001a00000003fffffff6000000040000001f00000003fffffff4000000040000002000000003fffffff2000000040000002100000003fffffff2000000040000002200000003fffffff0000000040000001f00000003fffffff6000000040000001a00000003fffffff800000004000000160000000400000000000000040000000d00000004000000060000000400000007000000040000001000000003fffffffa000000040000001a00000003fffffff2000000040000002000000003ffffffef000000040000001e00000003fffffff3000000040000001a00000003fffffff6000000040000001600000003fffffffc000000040000000e0000000400000002000000040000000a00000004000000060000000400000004000000040000000c00000003fffffffe000000040000001000000003fffffffa000000040000001400000003fffffff8000000040000001400000003fffffff6000000040000001600000003fffffff8000000040000001000000003fffffffc000000040000000b00000004000000040000000400000003000000040000000a00000003fffffffc000000040000001000000003fffffffa000000040000000e00000003fffffffb000000040000000e00000003fffffffb000000040000000c00000003fffffffe00000004000000080000000400000001000000040000000600000004000000040000000400000000000000040000000900000003fffffffc000000040000000c00000003fffffffa000000040000000b00000003fffffffe000000040000000600000004000000000000000400000004000000040000000400000003ffffffff000000040000000600000003ffffffff000000040000000600000003fffffffe000000040000000600000003fffffffe000000040000000400000004000000020000000400000000000000040000000400000003fffffffe00000004000000040000000400000000000000040000000200000004000000000000000400000001000000040000000200000003ffffffff0000000400000002000000040000000000000004000000000000000400000001 +
+    (0x40000004000000003ffffffe0000000040000003c00000003ffffffe8000000040000003000000003fffffff2000000040000002800000003fffffffc000000040000001a000000040000000a000000040000000c000000040000001a00000003fffffffa000000040000002a00000003ffffffec000000040000003600000003ffffffe2000000040000003c00000003ffffffe0000000040000003a00000003ffffffe2000000040000003800000003ffffffe6000000040000003200000003ffffffea000000040000002c00000003fffffff40000000400000022 <<< 8192)
 
-private noncomputable def data2 : Array ((ℕ × ℕ)) := (List.toArray [
-  (4, 0x7e74024341400002),
-  (6, 0x10b61781b81550b20200a2cc),
-  (7, 0x58444163eb97c276f19b84e8078e),
-  (7, 0x8ee098358ce85fe9afe73e16ec3b),
-  (8, 0x44051b526b9eafc6c3dccbc4aba88370),
-  (9, 0x4c2fde903984dea141a64ce5903782ed4067),
-  (10, 0x7ce1681e2482df46fdb259d3038cb817c240a04d),
-  (9, 0x91dcb2fdc),
-])
+private def packed2 : ℕ :=
+    0x3ffffff6e00000004000000b900000003ffffff3400000004000000ee00000003ffffff06000000040000010b00000003fffffefc000000040000011200000003fffffefa00000004000000fa00000003ffffff2000000004000000d900000003ffffff4c000000040000009800000003ffffff8e000000040000005c00000003ffffffd00000000400000012000000040000001400000003ffffffd9000000040000004c00000003ffffffa0000000040000007a00000003ffffff7e000000040000009800000003ffffff6400000004000000a800000003ffffff5f00000004000000a600000003ffffff66000000040000009600000003ffffff7e000000040000007800000003ffffffa2000000040000005000000003ffffffcc000000040000002200000003fffffffd00000003fffffff2000000040000002900000003ffffffca000000040000004f00000003ffffffa8000000040000006300000003ffffff9e000000040000006e00000003ffffff9a000000040000006200000003ffffffaa000000040000005400000003ffffffbe000000040000003800000003ffffffdc000000040000001c00000003fffffff600000003fffffffe000000040000001600000003ffffffe6000000040000002800000003ffffffd0000000040000003a00000003ffffffca000000040000003e00000003ffffffc6000000040000003800000003ffffffd2000000040000002c00000003ffffffe2000000040000001600000003fffffff70000000400000004000000040000000b00000003fffffff0000000040000001700000003ffffffe8000000040000002100000003ffffffe2000000040000001e00000003ffffffe6000000040000001c00000003ffffffec000000040000001000000003fffffff80000000400000007000000040000000200000003fffffffa000000040000000c00000003fffffff4000000040000001000000003fffffff2000000040000001000000003fffffff5000000040000000a00000003fffffffa000000040000000400000004000000010000000400000000000000040000000500000003fffffffa000000040000000600000003fffffffc000000040000000700000003fffffffc000000040000000200000004000000000000000400000001000000040000000200000003fffffffe000000040000000200000003ffffffff000000040000000200000004000000000000000400000000000000040000000000000004000000000000000400000001
 
-private noncomputable def data3 : Array ((ℕ × ℕ)) := (List.toArray [
-  (3, 0xa38e1800002),
-  (6, 0xc2780d2041ce4d83d23ce1c4),
-  (8, 0xa79a87704b361706182b343948414439),
-  (9, 0xc858670fd66224a0130b930e69851ad976be),
-  (10, 0xa4e386cd4234c6806077341155818b6b1af6e1a7),
-])
+private def packed3 : ℕ :=
+    0x3fffffeb6000000040000011c00000003ffffff2600000004000000a100000003ffffff960000000400000034000000040000000c00000003ffffffc4000000040000006800000003ffffff7500000004000000b000000003ffffff3a00000004000000d600000003ffffff2800000004000000dc00000003ffffff2c00000004000000c800000003ffffff4f000000040000009c00000003ffffff81000000040000006600000003ffffffbb000000040000002800000003fffffff600000003fffffff4000000040000002600000003ffffffc6000000040000004c00000003ffffffae000000040000005b00000003ffffffa2000000040000005f00000003ffffffac000000040000004d00000003ffffffbc000000040000003800000003ffffffda000000040000001b00000003fffffff40000000400000003000000040000000c00000003ffffffea000000040000001a00000003ffffffe3000000040000002400000003ffffffdf000000040000002200000003ffffffe3000000040000001800000003ffffffec000000040000001000000003fffffff90000000400000004000000040000000200000003fffffffc000000040000000700000003fffffff6000000040000000c00000003fffffff8000000040000000900000003fffffff8000000040000000700000003fffffffc000000040000000200000004000000000000000400000001000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003ffffffff00000004000000020000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000001
 
-private noncomputable def data4 : Array ((ℕ × ℕ)) := (List.toArray [
-  (3, 0x8e3860000002),
-  (5, 0x7eb7cbfaf27b8e400883),
-  (8, 0x48617473807d7469604b3c29200b0008),
-  (9, 0xafe333fbcdbe62f76095bd976962d8900823),
-  (9, 0x19b18f26),
-])
+private def packed4 : ℕ :=
+    0x3fffffffe000000040000003600000003ffffff9c000000040000009300000003ffffff5000000004000000c600000003ffffff3000000004000000de00000003ffffff2400000004000000cc00000003ffffff4200000004000000b000000003ffffff6a000000040000007b00000003ffffffa2000000040000004b00000003ffffffd20000000400000012000000040000000200000003ffffffee000000040000002400000003ffffffcf000000040000003a00000003ffffffc6000000040000004000000003ffffffc1000000040000003a00000003ffffffcb000000040000003000000003ffffffda000000040000001e00000003ffffffeb000000040000001000000003fffffffa0000000400000000000000040000000400000003fffffff8000000040000000d00000003fffffff2000000040000000e00000003fffffff4000000040000000f00000003fffffff4000000040000000900000003fffffff8000000040000000700000003fffffffc000000040000000200000004000000000000000400000001000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003ffffffff0000000400000002000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000001
 
-private noncomputable def data5 : Array ((ℕ × ℕ)) := (List.toArray [
-  (3, 0x8e1800000002),
-  (5, 0xffaf27b8e40088320c83),
-  (8, 0x907b6c4d3c2718070714171e23281f22),
-  (8, 0x9cb3c0c3c8c1b8a5),
-])
+private def packed5 : ℕ :=
+    0x40000004e00000003ffffffa6000000040000006000000003ffffff9e000000040000006400000003ffffff9f000000040000005c00000003ffffffad000000040000004800000003ffffffc2000000040000003600000003ffffffd9000000040000001e00000003ffffffec000000040000000c00000003fffffffc00000003fffffffc000000040000000a00000003fffffff4000000040000000f00000003ffffffee000000040000001400000003fffffff0000000040000001100000003fffffff0000000040000000f00000003fffffff4000000040000000900000003fffffff8000000040000000700000003fffffffc000000040000000200000004000000000000000400000001000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003ffffffff000000040000000200000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000001
 
-private noncomputable def data6 : Array ((ℕ × ℕ)) := (List.toArray [
-  (3, 0x860000000002),
-  (4, 0xfe74024343434343),
-  (6, 0x7eaaec9ee9e27de5d2),
-])
+private def packed6 : ℕ :=
+    0x3fffffff0000000040000001500000003ffffffea000000040000001600000003ffffffec000000040000001700000003ffffffec000000040000001100000003fffffff0000000040000000f00000003fffffff4000000040000000900000003fffffff8000000040000000700000003fffffffc000000040000000200000004000000000000000400000001000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003ffffffff00000004000000020000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000001
 
-private noncomputable def data7 : Array ((ℕ × ℕ)) := (List.toArray [
-  (3, 0x800000000002),
-  (3, 0xa38e38e38e1),
-])
+private def packed7 : ℕ :=
+    0x4000000000000000400000001000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003fffffffe000000040000000200000003ffffffff0000000400000002000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000001
 
-private noncomputable def data8 : Array ((ℕ × ℕ)) := (List.toArray [
-  (2, 0x2),
-  (3, 0x860),
-])
+private def packed8 : ℕ :=
+    0x40000000200000003ffffffff000000040000000200000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000001
 
-private noncomputable def data9 : Array ((ℕ × ℕ)) := (List.toArray [
-  (2, 0x2),
-])
+private def packed9 : ℕ :=
+    0x4000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000001
 
-private noncomputable def coefficient (block : ℕ × ℕ) (offset : ℕ) : ℤ :=
-  let value := (block.2 >>> (block.1 * offset)) % (1 <<< block.1)
-  if value % 2 = 0 then Int.ofNat (value / 2) else -(Int.ofNat ((value + 1) / 2))
+private def rowsData : Array ℕ := (List.toArray [packed0, packed1, packed2, packed3, packed4, packed5, packed6, packed7, packed8, packed9])
+private def data (j : ℕ) : ℕ := rowsData.getD j 0
+private def caps (j : ℕ) : ℕ := (List.toArray [195, 155, 115, 79, 67, 55, 43, 31, 19, 7]).getD j 0
+private def rows (j n : ℕ) : ℤ := read (data j) n
 
-private noncomputable def rows (j n : ℕ) : ℤ :=
-  let groups := (List.toArray [(List.toArray [data0, data1, data2, data3, data4, data5, data6, data7, data8, data9])])
-  let values := (groups.getD (j/16) (List.toArray [])).getD (j%16) (List.toArray [])
-  coefficient (values.getD (n/16) (0, 0)) (n%16)
+private theorem baseProof : baseCheck (caps 0) (data 0) ∧ data 0 &&& mask (caps 0+1) = 0 := by
+  decide +kernel
 
-private noncomputable def caps (j : ℕ) : ℕ := ((List.toArray [195, 155, 115, 79, 67, 55, 43, 31, 19, 7])).getD j 0
+private def transitionCheck (j : ℕ) : Bool :=
+  decide (caps (j+1) ≤ caps j ∧ caps (j+1) ≤ 5000 ∧
+    data j &&& mask (caps (j+1)+1) = 0 ∧ data (j+1) &&& mask (caps (j+1)+1) = 0 ∧
+    stepCheck (caps (j+1)) j (data j) (data (j+1)))
 
-private noncomputable def baseCheck (n : ℕ) : Bool := decide (rows 0 n = binaryBase n)
-private noncomputable def stepCheck (j n : ℕ) : Bool := decide (rows (j+1) n = rowTransition rows j n)
+private theorem transitionProof0 : rangeCheck transitionCheck 0 4 = true := by
+  decide +kernel
 
-private theorem verifiedBase_0 : rangeCheck (baseCheck) 0 16 = true := by decide +kernel
-private theorem verifiedBase_16 : rangeCheck (baseCheck) 16 16 = true := by decide +kernel
-private theorem verifiedBase_32 : rangeCheck (baseCheck) 32 16 = true := by decide +kernel
-private theorem verifiedBase_48 : rangeCheck (baseCheck) 48 16 = true := by decide +kernel
-private theorem verifiedBase_64 : rangeCheck (baseCheck) 64 16 = true := by decide +kernel
-private theorem verifiedBase_80 : rangeCheck (baseCheck) 80 16 = true := by decide +kernel
-private theorem verifiedBase_96 : rangeCheck (baseCheck) 96 16 = true := by decide +kernel
-private theorem verifiedBase_112 : rangeCheck (baseCheck) 112 16 = true := by decide +kernel
-private theorem verifiedBase_128 : rangeCheck (baseCheck) 128 16 = true := by decide +kernel
-private theorem verifiedBase_144 : rangeCheck (baseCheck) 144 16 = true := by decide +kernel
-private theorem verifiedBase_160 : rangeCheck (baseCheck) 160 16 = true := by decide +kernel
-private theorem verifiedBase_176 : rangeCheck (baseCheck) 176 16 = true := by decide +kernel
-private theorem verifiedBase_192 : rangeCheck (baseCheck) 192 4 = true := by decide +kernel
+private theorem transitionProof4 : rangeCheck transitionCheck 4 4 = true := by
+  decide +kernel
 
-private theorem verifiedBase (n : ℕ) (_hl : 0 ≤ n) (_hr : n < 196) :
-    (baseCheck) n = true := by
-  by_cases h : n < 96
-  ·
-    by_cases h : n < 48
-    ·
-      by_cases h : n < 16
-      ·
-        exact rangeCheck_at verifiedBase_0 (by omega) (by omega)
-      ·
-        by_cases h : n < 32
-        ·
-          exact rangeCheck_at verifiedBase_16 (by omega) (by omega)
-        ·
-          exact rangeCheck_at verifiedBase_32 (by omega) (by omega)
-    ·
-      by_cases h : n < 64
-      ·
-        exact rangeCheck_at verifiedBase_48 (by omega) (by omega)
-      ·
-        by_cases h : n < 80
-        ·
-          exact rangeCheck_at verifiedBase_64 (by omega) (by omega)
-        ·
-          exact rangeCheck_at verifiedBase_80 (by omega) (by omega)
-  ·
-    by_cases h : n < 144
-    ·
-      by_cases h : n < 112
-      ·
-        exact rangeCheck_at verifiedBase_96 (by omega) (by omega)
-      ·
-        by_cases h : n < 128
-        ·
-          exact rangeCheck_at verifiedBase_112 (by omega) (by omega)
-        ·
-          exact rangeCheck_at verifiedBase_128 (by omega) (by omega)
-    ·
-      by_cases h : n < 176
-      ·
-        by_cases h : n < 160
-        ·
-          exact rangeCheck_at verifiedBase_144 (by omega) (by omega)
-        ·
-          exact rangeCheck_at verifiedBase_160 (by omega) (by omega)
-      ·
-        by_cases h : n < 192
-        ·
-          exact rangeCheck_at verifiedBase_176 (by omega) (by omega)
-        ·
-          exact rangeCheck_at verifiedBase_192 (by omega) (by omega)
+private theorem transitionProof8 : rangeCheck transitionCheck 8 1 = true := by
+  decide +kernel
 
-private theorem verifiedStep0_0 : rangeCheck (stepCheck 0) 0 16 = true := by decide +kernel
-private theorem verifiedStep0_16 : rangeCheck (stepCheck 0) 16 16 = true := by decide +kernel
-private theorem verifiedStep0_32 : rangeCheck (stepCheck 0) 32 16 = true := by decide +kernel
-private theorem verifiedStep0_48 : rangeCheck (stepCheck 0) 48 16 = true := by decide +kernel
-private theorem verifiedStep0_64 : rangeCheck (stepCheck 0) 64 16 = true := by decide +kernel
-private theorem verifiedStep0_80 : rangeCheck (stepCheck 0) 80 16 = true := by decide +kernel
-private theorem verifiedStep0_96 : rangeCheck (stepCheck 0) 96 16 = true := by decide +kernel
-private theorem verifiedStep0_112 : rangeCheck (stepCheck 0) 112 16 = true := by decide +kernel
-private theorem verifiedStep0_128 : rangeCheck (stepCheck 0) 128 16 = true := by decide +kernel
-private theorem verifiedStep0_144 : rangeCheck (stepCheck 0) 144 12 = true := by decide +kernel
+private theorem transitionProof (i : ℕ) (_hl : 0 ≤ i) (_hu : i < 9) : transitionCheck i = true := by
+  by_cases h : i < 4
+  · exact rangeCheck_at transitionProof0 (by omega) (by omega)
+  by_cases h : i < 8
+  · exact rangeCheck_at transitionProof4 (by omega) (by omega)
+  exact rangeCheck_at transitionProof8 (by omega) (by omega)
 
-private theorem verifiedStep0 (n : ℕ) (_hl : 0 ≤ n) (_hr : n < 156) :
-    (stepCheck 0) n = true := by
-  by_cases h : n < 80
-  ·
-    by_cases h : n < 32
-    ·
-      by_cases h : n < 16
-      ·
-        exact rangeCheck_at verifiedStep0_0 (by omega) (by omega)
-      ·
-        exact rangeCheck_at verifiedStep0_16 (by omega) (by omega)
-    ·
-      by_cases h : n < 48
-      ·
-        exact rangeCheck_at verifiedStep0_32 (by omega) (by omega)
-      ·
-        by_cases h : n < 64
-        ·
-          exact rangeCheck_at verifiedStep0_48 (by omega) (by omega)
-        ·
-          exact rangeCheck_at verifiedStep0_64 (by omega) (by omega)
-  ·
-    by_cases h : n < 112
-    ·
-      by_cases h : n < 96
-      ·
-        exact rangeCheck_at verifiedStep0_80 (by omega) (by omega)
-      ·
-        exact rangeCheck_at verifiedStep0_96 (by omega) (by omega)
-    ·
-      by_cases h : n < 128
-      ·
-        exact rangeCheck_at verifiedStep0_112 (by omega) (by omega)
-      ·
-        by_cases h : n < 144
-        ·
-          exact rangeCheck_at verifiedStep0_128 (by omega) (by omega)
-        ·
-          exact rangeCheck_at verifiedStep0_144 (by omega) (by omega)
+private theorem sound (j : ℕ) (hj : j ≤ 9) (n : ℕ) (hn : n ≤ caps j) :
+    rows j n = PowerSeries.coeff n (row j) := by
+  apply coefficientTable_eq rows caps 9 _ _ _ j hj n hn
+  · intro i hi
+    exact base_correct _ _ _ (by decide) hi baseProof.2 baseProof.1
+  · intro k hk
+    exact (of_decide_eq_true (transitionProof k (Nat.zero_le k) hk)).1
+  · intro k hk i hi
+    have proof := of_decide_eq_true (transitionProof k (Nat.zero_le k) hk)
+    exact step_correct _ _ _ _ _ proof.2.1 hi proof.2.2.1 proof.2.2.2.1 proof.2.2.2.2
 
-private theorem verifiedStep1_0 : rangeCheck (stepCheck 1) 0 16 = true := by decide +kernel
-private theorem verifiedStep1_16 : rangeCheck (stepCheck 1) 16 16 = true := by decide +kernel
-private theorem verifiedStep1_32 : rangeCheck (stepCheck 1) 32 16 = true := by decide +kernel
-private theorem verifiedStep1_48 : rangeCheck (stepCheck 1) 48 16 = true := by decide +kernel
-private theorem verifiedStep1_64 : rangeCheck (stepCheck 1) 64 16 = true := by decide +kernel
-private theorem verifiedStep1_80 : rangeCheck (stepCheck 1) 80 16 = true := by decide +kernel
-private theorem verifiedStep1_96 : rangeCheck (stepCheck 1) 96 16 = true := by decide +kernel
-private theorem verifiedStep1_112 : rangeCheck (stepCheck 1) 112 4 = true := by decide +kernel
-
-private theorem verifiedStep1 (n : ℕ) (_hl : 0 ≤ n) (_hr : n < 116) :
-    (stepCheck 1) n = true := by
-  by_cases h : n < 64
-  ·
-    by_cases h : n < 32
-    ·
-      by_cases h : n < 16
-      ·
-        exact rangeCheck_at verifiedStep1_0 (by omega) (by omega)
-      ·
-        exact rangeCheck_at verifiedStep1_16 (by omega) (by omega)
-    ·
-      by_cases h : n < 48
-      ·
-        exact rangeCheck_at verifiedStep1_32 (by omega) (by omega)
-      ·
-        exact rangeCheck_at verifiedStep1_48 (by omega) (by omega)
-  ·
-    by_cases h : n < 96
-    ·
-      by_cases h : n < 80
-      ·
-        exact rangeCheck_at verifiedStep1_64 (by omega) (by omega)
-      ·
-        exact rangeCheck_at verifiedStep1_80 (by omega) (by omega)
-    ·
-      by_cases h : n < 112
-      ·
-        exact rangeCheck_at verifiedStep1_96 (by omega) (by omega)
-      ·
-        exact rangeCheck_at verifiedStep1_112 (by omega) (by omega)
-
-private theorem verifiedStep2_0 : rangeCheck (stepCheck 2) 0 16 = true := by decide +kernel
-private theorem verifiedStep2_16 : rangeCheck (stepCheck 2) 16 16 = true := by decide +kernel
-private theorem verifiedStep2_32 : rangeCheck (stepCheck 2) 32 16 = true := by decide +kernel
-private theorem verifiedStep2_48 : rangeCheck (stepCheck 2) 48 16 = true := by decide +kernel
-private theorem verifiedStep2_64 : rangeCheck (stepCheck 2) 64 16 = true := by decide +kernel
-
-private theorem verifiedStep2 (n : ℕ) (_hl : 0 ≤ n) (_hr : n < 80) :
-    (stepCheck 2) n = true := by
-  by_cases h : n < 32
-  ·
-    by_cases h : n < 16
-    ·
-      exact rangeCheck_at verifiedStep2_0 (by omega) (by omega)
-    ·
-      exact rangeCheck_at verifiedStep2_16 (by omega) (by omega)
-  ·
-    by_cases h : n < 48
-    ·
-      exact rangeCheck_at verifiedStep2_32 (by omega) (by omega)
-    ·
-      by_cases h : n < 64
-      ·
-        exact rangeCheck_at verifiedStep2_48 (by omega) (by omega)
-      ·
-        exact rangeCheck_at verifiedStep2_64 (by omega) (by omega)
-
-private theorem verifiedStep3_0 : rangeCheck (stepCheck 3) 0 16 = true := by decide +kernel
-private theorem verifiedStep3_16 : rangeCheck (stepCheck 3) 16 16 = true := by decide +kernel
-private theorem verifiedStep3_32 : rangeCheck (stepCheck 3) 32 16 = true := by decide +kernel
-private theorem verifiedStep3_48 : rangeCheck (stepCheck 3) 48 16 = true := by decide +kernel
-private theorem verifiedStep3_64 : rangeCheck (stepCheck 3) 64 4 = true := by decide +kernel
-
-private theorem verifiedStep3 (n : ℕ) (_hl : 0 ≤ n) (_hr : n < 68) :
-    (stepCheck 3) n = true := by
-  by_cases h : n < 32
-  ·
-    by_cases h : n < 16
-    ·
-      exact rangeCheck_at verifiedStep3_0 (by omega) (by omega)
-    ·
-      exact rangeCheck_at verifiedStep3_16 (by omega) (by omega)
-  ·
-    by_cases h : n < 48
-    ·
-      exact rangeCheck_at verifiedStep3_32 (by omega) (by omega)
-    ·
-      by_cases h : n < 64
-      ·
-        exact rangeCheck_at verifiedStep3_48 (by omega) (by omega)
-      ·
-        exact rangeCheck_at verifiedStep3_64 (by omega) (by omega)
-
-private theorem verifiedStep4_0 : rangeCheck (stepCheck 4) 0 16 = true := by decide +kernel
-private theorem verifiedStep4_16 : rangeCheck (stepCheck 4) 16 16 = true := by decide +kernel
-private theorem verifiedStep4_32 : rangeCheck (stepCheck 4) 32 16 = true := by decide +kernel
-private theorem verifiedStep4_48 : rangeCheck (stepCheck 4) 48 8 = true := by decide +kernel
-
-private theorem verifiedStep4 (n : ℕ) (_hl : 0 ≤ n) (_hr : n < 56) :
-    (stepCheck 4) n = true := by
-  by_cases h : n < 32
-  ·
-    by_cases h : n < 16
-    ·
-      exact rangeCheck_at verifiedStep4_0 (by omega) (by omega)
-    ·
-      exact rangeCheck_at verifiedStep4_16 (by omega) (by omega)
-  ·
-    by_cases h : n < 48
-    ·
-      exact rangeCheck_at verifiedStep4_32 (by omega) (by omega)
-    ·
-      exact rangeCheck_at verifiedStep4_48 (by omega) (by omega)
-
-private theorem verifiedStep5_0 : rangeCheck (stepCheck 5) 0 16 = true := by decide +kernel
-private theorem verifiedStep5_16 : rangeCheck (stepCheck 5) 16 16 = true := by decide +kernel
-private theorem verifiedStep5_32 : rangeCheck (stepCheck 5) 32 12 = true := by decide +kernel
-
-private theorem verifiedStep5 (n : ℕ) (_hl : 0 ≤ n) (_hr : n < 44) :
-    (stepCheck 5) n = true := by
-  by_cases h : n < 16
-  ·
-    exact rangeCheck_at verifiedStep5_0 (by omega) (by omega)
-  ·
-    by_cases h : n < 32
-    ·
-      exact rangeCheck_at verifiedStep5_16 (by omega) (by omega)
-    ·
-      exact rangeCheck_at verifiedStep5_32 (by omega) (by omega)
-
-private theorem verifiedStep6_0 : rangeCheck (stepCheck 6) 0 16 = true := by decide +kernel
-private theorem verifiedStep6_16 : rangeCheck (stepCheck 6) 16 16 = true := by decide +kernel
-
-private theorem verifiedStep6 (n : ℕ) (_hl : 0 ≤ n) (_hr : n < 32) :
-    (stepCheck 6) n = true := by
-  by_cases h : n < 16
-  ·
-    exact rangeCheck_at verifiedStep6_0 (by omega) (by omega)
-  ·
-    exact rangeCheck_at verifiedStep6_16 (by omega) (by omega)
-
-private theorem verifiedStep7_0 : rangeCheck (stepCheck 7) 0 16 = true := by decide +kernel
-private theorem verifiedStep7_16 : rangeCheck (stepCheck 7) 16 4 = true := by decide +kernel
-
-private theorem verifiedStep7 (n : ℕ) (_hl : 0 ≤ n) (_hr : n < 20) :
-    (stepCheck 7) n = true := by
-  by_cases h : n < 16
-  ·
-    exact rangeCheck_at verifiedStep7_0 (by omega) (by omega)
-  ·
-    exact rangeCheck_at verifiedStep7_16 (by omega) (by omega)
-
-private theorem verifiedStep8_0 : rangeCheck (stepCheck 8) 0 8 = true := by decide +kernel
-
-private theorem verifiedStep8 (n : ℕ) (_hl : 0 ≤ n) (_hr : n < 8) :
-    (stepCheck 8) n = true := by
-  exact rangeCheck_at verifiedStep8_0 (by omega) (by omega)
-
-private noncomputable def capCheck (j : ℕ) : Bool := decide (caps (j+1) ≤ caps j)
-
-private theorem verifiedCaps_0 : rangeCheck (capCheck) 0 9 = true := by decide +kernel
-
-private theorem verifiedCaps (n : ℕ) (_hl : 0 ≤ n) (_hr : n < 9) :
-    (capCheck) n = true := by
-  exact rangeCheck_at verifiedCaps_0 (by omega) (by omega)
-
-private theorem caps_mono (j : ℕ) (hj : j < 9) : caps (j+1) ≤ caps j :=
-  of_decide_eq_true (verifiedCaps j (Nat.zero_le _) hj)
-
-private theorem verifiedSteps (j : ℕ) (hj : j < 9) (n : ℕ) (hn : n ≤ caps (j+1)) :
-    stepCheck j n = true := by
-  by_cases h : j < 4
-  ·
-    by_cases h : j < 2
-    ·
-      by_cases h : j < 1
-      ·
-        have he : j = 0 := (by omega); subst j; exact verifiedStep0 n (Nat.zero_le _) (by change n ≤ 155 at hn; omega)
-      ·
-        have he : j = 1 := (by omega); subst j; exact verifiedStep1 n (Nat.zero_le _) (by change n ≤ 115 at hn; omega)
-    ·
-      by_cases h : j < 3
-      ·
-        have he : j = 2 := (by omega); subst j; exact verifiedStep2 n (Nat.zero_le _) (by change n ≤ 79 at hn; omega)
-      ·
-        have he : j = 3 := (by omega); subst j; exact verifiedStep3 n (Nat.zero_le _) (by change n ≤ 67 at hn; omega)
-  ·
-    by_cases h : j < 6
-    ·
-      by_cases h : j < 5
-      ·
-        have he : j = 4 := (by omega); subst j; exact verifiedStep4 n (Nat.zero_le _) (by change n ≤ 55 at hn; omega)
-      ·
-        have he : j = 5 := (by omega); subst j; exact verifiedStep5 n (Nat.zero_le _) (by change n ≤ 43 at hn; omega)
-    ·
-      by_cases h : j < 7
-      ·
-        have he : j = 6 := (by omega); subst j; exact verifiedStep6 n (Nat.zero_le _) (by change n ≤ 31 at hn; omega)
-      ·
-        by_cases h : j < 8
-        ·
-          have he : j = 7 := (by omega); subst j; exact verifiedStep7 n (Nat.zero_le _) (by change n ≤ 19 at hn; omega)
-        ·
-          have he : j = 8 := (by omega); subst j; exact verifiedStep8 n (Nat.zero_le _) (by change n ≤ 7 at hn; omega)
-
-private theorem rows_eq (j : ℕ) (hj : j ≤ 9) (n : ℕ) (hn : n ≤ caps j) :
-    rows j n = coeff n (row j) :=
-  coefficientTable_eq rows caps 9
-    (fun n hn => of_decide_eq_true (verifiedBase n (Nat.zero_le _) (by change n ≤ 195 at hn; omega)))
-    caps_mono (fun j hj n hn => of_decide_eq_true (verifiedSteps j hj n hn)) j hj n hn
-
-private noncomputable def degree (m : ℕ) : ℕ :=
-  let index := m-6
-  ((List.toArray [(List.toArray [121, 87, 90, 95, 100, 107, 112, 132, 139, 161, 168, 175, 197, 206, 215])]).getD (index/16) (List.toArray [])).getD (index%16) 0
-
-private noncomputable def checkWitness (m : ℕ) : Bool :=
+private def degree (m : ℕ) : ℕ := (List.toArray [121, 87, 90, 95, 100, 107, 112, 132, 139, 161, 168, 175, 197, 206, 215]).getD (m-6) 0
+private def checkWitness (m : ℕ) : Bool :=
   let n := degree m
   decide (∀ j : Fin (activeRows m n), (j:ℕ) ≤ 9 ∧ n-m*(2*(j:ℕ)+1) ≤ caps j) &&
     decide (checkedCoefficient rows m n < 0)
 
-private theorem witnessChecks_6 : rangeCheck (checkWitness) 6 8 = true := by decide +kernel
-private theorem witnessChecks_14 : rangeCheck (checkWitness) 14 7 = true := by decide +kernel
+private theorem witnessProof6 : rangeCheck checkWitness 6 15 = true := by
+  decide +kernel
 
-private theorem witnessChecks (n : ℕ) (_hl : 6 ≤ n) (_hr : n < 21) :
-    (checkWitness) n = true := by
-  by_cases h : n < 14
-  ·
-    exact rangeCheck_at witnessChecks_6 (by omega) (by omega)
-  ·
-    exact rangeCheck_at witnessChecks_14 (by omega) (by omega)
+private theorem witnessProof (i : ℕ) (_hl : 6 ≤ i) (_hu : i < 21) : checkWitness i = true := by
+  exact rangeCheck_at witnessProof6 (by omega) (by omega)
 
 theorem negative (m : ℕ) (hl : 6 ≤ m) (hu : m ≤ 20) : ∃ n : ℕ, actual m n < 0 := by
   refine ⟨degree m, ?_⟩
-  have h := witnessChecks m hl (by omega)
+  have h := witnessProof m hl (by omega)
   rw [checkWitness, Bool.and_eq_true] at h
   have hc := of_decide_eq_true h.1
   rw [← checkedCoefficient_eq rows _ _ (by omega)]
   · exact of_decide_eq_true h.2
   · intro j hj
-    exact rows_eq j (hc ⟨j,hj⟩).1 _ (hc ⟨j,hj⟩).2
-
-
+    exact sound j (hc ⟨j,hj⟩).1 _ (hc ⟨j,hj⟩).2
 
 theorem through (m : ℕ) (hl : 5 ≤ m) (hu : m ≤ 20) : ∃ n : ℕ, actual m n < 0 := by
   by_cases h : m ≤ 5
